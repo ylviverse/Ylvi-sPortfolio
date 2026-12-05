@@ -338,6 +338,15 @@ body::before {
         0 18px 30px -18px rgba(0, 0, 0, 0.35);
 }
 
+/* Small project phones: a tighter shadow, so it doesn't darken the see-through
+   glass tech-icon tiles right below them */
+#project .hero-phone {
+    box-shadow:
+        inset 0 0 0 1.5px #3a3a3e,
+        0 0 0 1.5px #2a2a2e,
+        0 14px 22px -14px rgba(0, 0, 0, 0.35);
+}
+
 .phone-btn {
     position: absolute;
     width: 3px;
