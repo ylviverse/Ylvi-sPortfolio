@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ylvi's Portfolio</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo/favicon-512.png">
+    <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
@@ -11,235 +15,281 @@
     <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css">
 </head>
-<body class="gradient-bg min-h-screen">
-    <!-- Header -->
-    <header class="sticky top-0 z-50 flex justify-between items-center px-4 md:px-8 py-6 gradient-bg transition-colors duration-300">
-        
-        <!-- Left: Logo -->
-        <div class="flex-1 flex justify-start">
-            <a href="#home" class="fade-in-up ml-2 md:ml-4">
-                <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-transparent flex items-center justify-center overflow-hidden">
-                    <lottie-player
-                        src="/assets/animation/header_cat.json"
-                        background="transparent"
-                        speed="1"
-                        class="h-8 md:h-10 w-8 md:w-10"
-                        loop
-                        autoplay>
-                    </lottie-player>
+<body>
+
+    <!-- ===== Floating pill header ===== -->
+    <header id="siteHeader" class="fixed top-4 left-0 right-0 z-50 px-4 md:px-6">
+        <div class="max-w-5xl mx-auto md:px-6">
+            <div class="site-pill flex md:inline-flex w-full md:w-auto items-center justify-between md:justify-start gap-2 md:gap-3 p-1.5 rounded-full fade-in-up">
+                <!-- Logo + name -->
+                <a href="#home" class="flex items-center" aria-label="Home">
+                    <span class="glass w-10 h-10 rounded-full flex items-center justify-center overflow-hidden">
+                        <lottie-player
+                            src="/assets/animation/header_cat.json"
+                            background="transparent"
+                            speed="1"
+                            class="w-8 h-8"
+                            loop
+                            autoplay>
+                        </lottie-player>
+                    </span>
+                </a>
+
+                <!-- Desktop nav -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="pill-link">Home</a>
+                    <a href="#project" class="pill-link">Projects</a>
+                    <a href="#reviews" class="pill-link">Reviews</a>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <!-- Desktop Contact Button -->
+                    <a href="#contact" class="header-contact btn-primary px-5 py-2.5 text-sm">Contact me</a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden icon-btn w-10 h-10" aria-label="Open menu">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
                 </div>
-            </a>
-        </div>
-        
-        <!-- Center: Desktop Navigation -->
-        <nav class="hidden md:flex justify-center flex-grow">
-            <div class="flex space-x-12 fade-in-up">
-                <a href="#home" class="nav-link text-theme-muted text-lg font-Pop">HOME</a>
-                <a href="#project" class="nav-link text-theme-muted text-lg font-Pop">PROJECTS</a>
-                <a href="#about" class="nav-link text-theme-muted text-lg font-Pop">ABOUT</a>
             </div>
-        </nav>
-        
-        <!-- Right: Buttons -->
-        <div class="flex-1 flex justify-end">
-            <!-- Desktop Contact Button -->
-            <button onclick="document.querySelector('#contact').scrollIntoView({behavior: 'smooth'})" class="hidden md:block contact-btn px-6 py-2 rounded-full font-Pop transition-colors fade-in-up">
-                CONTACT ME
-            </button>
-            
-            <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" class="md:hidden text-theme-accent text-2xl z-50">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
         </div>
     </header>
 
-    <!-- SINGLE Mobile Menu Overlay -->
-    <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-black bg-opacity-95 z-50 md:hidden">
+    <!-- ===== Mobile Menu Overlay ===== -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 md:hidden">
         <div class="flex flex-col justify-center items-center h-full space-y-8">
-            <!-- Close Button -->
-            <button id="closeMenu" class="absolute top-6 right-6 text-theme-accent text-3xl hover:text-theme-yellow transition-colors">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button id="closeMenu" class="absolute top-6 right-6 icon-btn w-11 h-11" aria-label="Close menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
-            
-            <!-- Mobile Navigation Links -->
-            <a href="#home" class="nav-link text-theme-accent text-2xl font-Pop hover:text-theme-yellow transition-colors">HOME</a>
-            <a href="#project" class="nav-link text-theme-sub text-2xl font-Pop hover:text-theme-yellow transition-colors">PROJECTS</a>
-            <a href="#about" class="nav-link text-theme-sub text-2xl font-Pop hover:text-theme-yellow transition-colors">ABOUT</a>
-            <a href="#contact" class="nav-link text-theme-sub text-2xl font-Pop hover:text-theme-yellow transition-colors">CONTACT</a>
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#project" class="mobile-link">Projects</a>
+            <a href="#reviews" class="mobile-link">Reviews</a>
+            <a href="#contact" class="mobile-link">Contact</a>
         </div>
     </div>
 
-    <!-- Main Content -->
-       <!-- Main Content -->
-       <main id="home" class="flex flex-col lg:flex-row items-center justify-center min-h-[80vh] px-4 md:px-8 space-y-8 lg:space-y-0 lg:space-x-16 py-16 lg:py-0">
-        <!-- Phone Mockup -->
-        <div class="relative fade-in-up">
-           
-            <!-- Phone Notch -->
-            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-20 md:w-24 h-4 md:h-5 bg-black rounded-b-xl z-20"></div>
-            
-            <div class="w-48 md:w-56 h-[400px] md:h-[480px] rounded-[2.5rem] p-2 phone-shadow phone-outline" style="background: linear-gradient(135deg, #EEAECA 0%, #94BBE9 100%);">
-                <div class="w-full h-full bg-transparent rounded-[2rem] relative overflow-hidden">
-                    <div class="flex flex-col justify-center items-center h-full space-y-3">
-                        <!-- Profile Image -->
-                        <a href="#about" class="transition-transform duration-300 hover:scale-105">
-                            <div class="w-20 md:w-24 h-20 md:h-24 rounded-full overflow-hidden border-4 border-black shadow-lg cursor-pointer">
-                                <img 
-                                    id="profileImage"
-                                    src="/assets/logo/Profile_yarl_transparent.png" 
-                                    alt="Yarl Villanueva"
-                                    class="w-full h-full object-cover"
-                                />
+    <!-- ===== Hero ===== -->
+    <section id="home" class="relative overflow-hidden">
+        <!-- Personal braille-art mascots scattered in the background (decorative).
+             main.js turns the braille text in the template below into SVG dots and places copies in #heroArtField. -->
+        <div id="heroArtField" class="hero-art-field" aria-hidden="true"></div>
+        <template id="heroArtTemplate">⡤⠒⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⠒⢤
+⢣⡀⠀⠉⠲⢤⣀⡀⠀⠀⠀⠀⠀⠀⢀⣀⡤⠖⠉⠀⢀⡜
+⢸⡉⠒⠄⠀⠀⠀⢉⡙⢢⠀⠀⡔⢋⡉⠀⠀⠀⠠⠒⢉⡇
+⠀⠉⢖⠒⠀⠀⠀⣇⠀⣸⠀⠀⣇⠀⣸⠀⠀⠀⠒⡲⠉⠀
+⠀⠀⠀⠉⠙⠫⠤⠚⠉⠀⠀⠀⠀⠉⠓⠤⠝⠋⠉</template>
+
+        <div class="relative max-w-5xl mx-auto px-6 pt-32 md:pt-40 pb-24 md:pb-36 flex flex-col-reverse lg:flex-row items-start lg:items-center gap-12 lg:gap-16">
+            <!-- Left: intro -->
+            <div class="flex-1 fade-in-up-delay">
+                <h1 class="display-xl">Hi, I'm Yarl.</h1>
+                <p class="hero-sub mt-5 max-w-xl">Mobile App Developer</p>
+
+                <!-- Technology Icons -->
+                <div class="flex flex-wrap gap-2 mt-7">
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Dart">
+                        <img src="/assets/logo/dart.svg" alt="Dart" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter">
+                        <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Firebase">
+                        <img src="/assets/logo/firebase-1.svg" alt="Firebase" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Supabase">
+                        <img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Git">
+                        <img src="/assets/logo/git-icon.svg" alt="Git" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Python">
+                        <img src="/assets/logo/python-2.svg" alt="Python" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Laravel">
+                        <img src="/assets/logo/laravel.svg" alt="Laravel" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="DigitalOcean">
+                        <img src="/assets/logo/digital-ocean-icon.svg" alt="DigitalOcean" class="w-7 h-7 object-contain">
+                    </div>
+                </div>
+
+                <!-- CTA + socials -->
+                <div class="flex flex-wrap items-center gap-2 mt-8">
+                    <button id="downloadCV" class="btn-primary px-6 py-3.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Download CV</span>
+                    </button>
+                    <a href="https://www.instagram.com/ylvvie" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/ylvvie" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/yarl-villanueva-b26470303" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Phone Mockup with avatar -->
+            <div class="relative fade-in-up self-center">
+                <div class="hero-phone relative w-48 md:w-56 h-[400px] md:h-[480px] rounded-[2.75rem] p-[10px]">
+                    <!-- Side buttons -->
+                    <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                    <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                    <span class="phone-btn left-[-3px] top-[43%] h-[11%]"></span>
+                    <span class="phone-btn right-[-3px] top-[28%] h-[15%]"></span>
+
+                    <div class="w-full h-full bg-[#dcdde2] rounded-[2.1rem] relative overflow-hidden">
+                        <!-- Dynamic island -->
+                        <div class="absolute top-3 left-1/2 -translate-x-1/2 w-[72px] md:w-20 h-[22px] md:h-6 bg-black rounded-full z-20"></div>
+
+                        <div class="flex flex-col justify-center items-center h-full space-y-3">
+                            <!-- Profile Image -->
+                            <a href="#reviews" class="transition-transform duration-300 hover:scale-105">
+                                <div class="w-20 md:w-24 h-20 md:h-24 rounded-full overflow-hidden border-4 border-black shadow-lg cursor-pointer">
+                                    <img
+                                        id="profileImage"
+                                        src="/assets/logo/Profile_yarl_transparent.png"
+                                        alt="Yarl Villanueva"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                            </a>
+
+                            <!-- Lottie Animation -->
+                            <div class="w-16 h-16 md:w-24 md:h-24">
+                                <lottie-player
+                                    src="/assets/animation/Hello (apple).json"
+                                    background="transparent"
+                                    speed="1"
+                                    style="width: 100%; height: 100%;"
+                                    loop
+                                    autoplay>
+                                </lottie-player>
                             </div>
-                        </a>
-                        
-                        <!-- Lottie Animation -->
-                        <div class="w-16 h-16 md:w-24 md:h-24">
-                            <lottie-player
-                                src="/assets/animation/Hello (apple).json"
-                                background="transparent"
-                                speed="1"
-                                style="width: 100%; height: 100%;"
-                                loop
-                                autoplay>
-                            </lottie-player>
                         </div>
 
-                        
+                        <!-- Phone Bottom Bar -->
+                        <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-20 md:w-24 h-1 bg-black/80 rounded-full"></div>
                     </div>
-                    
-                    <!-- Phone Bottom Bar -->
-                    <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-20 md:w-24 h-1 bg-black rounded-full"></div>
                 </div>
             </div>
         </div>
-        
-        <!-- Content Section -->
-        <div class="text-center lg:text-left max-w-md fade-in-up-delay">
-            <p class="text-1xl md:text-1xl font-Pop text-theme-muted uppercase text-sm tracking-wider mb-4 ">Hi, I am</p>
-            <h2 class="text-2xl md:text-2xl font-Pop text-theme-muted heading-main mb-4 ">YARL VILLANUEVA</h2>
-            <p class="text-4xl md:text-4xl text-theme-muted  text-lg mb-2 font-monofett-regular">A FLUTTER DEVELOPER</p>
-            
-            
-            <!-- Technology Icons -->
-            <div class="flex justify-center lg:justify-start space-x-4 mb-8">
-                <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Dart">
-                    <img src="/assets/logo/dart.svg" alt="Dart" class="w-8 h-8 object-contain">
-                </div> 
-                <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                    <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-8 h-8 object-contain">
-                </div>
-                <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Firebase">
-                    <img src="/assets/logo/firebase-1.svg" alt="Firebase" class="w-8 h-8 object-contain">
-                </div>
-                <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Supabase">
-                    <img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-8 h-8 object-contain">
-                </div>      
-                <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Git">
-                    <img src="/assets/logo/git-icon.svg" alt="Git_Logo" class="w-8 h-8 object-contain">
-                </div>     
-                <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="TensorFlow">
-                    <img src="/assets/logo/python-2.svg" alt="python" class="w-8 h-8 object-contain">
-                </div> 
-            </div>
+    </section>
 
-            <!-- Download CV and Contact Buttons -->
-            <div class="flex flex-col md:flex-row justify-center lg:justify-start space-y-4 md:space-y-0 md:space-x-4 mb-8">
-                <button id="downloadCV" class="cv-btn px-6 py-3 rounded-full font-Pop transition-colors flex items-center justify-center space-x-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                    </svg>
-                    <span>Download CV</span>
-                </button>
-    
-                <button onclick="document.querySelector('#contact').scrollIntoView({behavior: 'smooth'})" class="md:hidden contact-btn px-6 py-3 rounded-full font-Pop transition-colors">
-                    Contact Me
-                </button>
-            </div>
-        </div>
-    </main>
+    <!-- ===== Projects ===== -->
+    <section id="project" class="py-16 md:py-24 fade-in-element">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="display-lg mb-10">Projects</h2>
+            <div class="grid md:grid-cols-2 gap-4 md:gap-5">
 
-    <!-- Projects Section -->
-    <section id="project" class="py-20 px-4 md:px-8 gradient-bg fade-in-element">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-Poppins-Bold uppercase heading-main mb-8 text-center font-bold">Projects</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                 <!-- MyBusinessCoach -->
-                 <div class="bg-theme-card p-6 rounded-lg">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-transparent rounded-xl flex items-center justify-center mr-3">
-                            <img src="/assets/logo/MyBC.png" alt="MyBusinessCoach Logo" class="w-10 h-10 object-contain">
+                <!-- Snuffle -->
+                <article class="card p-6 md:p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="glass project-logo tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2 shrink-0">
+                            <img src="/assets/logo/snuffle_logo.png" alt="Snuffle Logo" class="w-7 h-7 object-cover rounded-lg">
                         </div>
-                        <h3 class="text-xl font-Poppins-Bold header-title">My BusinessCoach</h3>
+                        <h3 class="card-title">Snuffle</h3>
                     </div>
-                    <div class="mb-6 md:h-[10rem] flex items-center md:overflow-hidden text-justify">
-                        <p class="text-theme-muted font-Pop">AI-powered coaching platform designed to provide personalized professional training through a voice-first interface. It moves beyond standard text-based interactions by allowing users to engage in real-time roleplay and adaptive coaching sessions tailored to their specific professional needs.</p>
+                    <div class="mb-6 md:h-[10rem] md:overflow-hidden">
+                        <p class="text-muted leading-relaxed text-justify hyphens-auto">A neighbourhood for dogs. A pet-sitting marketplace connecting dog owners with local sitters for walks, stays and free playdates, with a live dog map, community feed, chat and secure PayPal bookings.</p>
                     </div>
                     <div class="flex justify-center mb-4">
-                        <div class="w-32 h-64 rounded-2xl p-1.5 phone-shadow" style="background: transparent;">
-                            <div class="w-full h-full bg-white rounded-xl relative overflow-hidden">
-                                <!-- Swiper Container -->
+                        <div class="hero-phone relative w-32 h-64 rounded-[1.6rem] p-[5px]">
+                            <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                            <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                            <span class="phone-btn right-[-3px] top-[28%] h-[14%]"></span>
+                            <div class="w-full h-full bg-white rounded-[1.3rem] relative overflow-hidden">
                                 <div class="swiper agrolensSwiper h-full">
                                     <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss1.png" alt="Agrolens Screenshot 1" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss2.png" alt="Agrolens Screenshot 2" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss3.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss4.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss5.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss6.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss7.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss8.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/M_ss9.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        
-                                        
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss1.jpg" alt="Snuffle Screenshot 1" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss2.jpg" alt="Snuffle Screenshot 2" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss3.jpg" alt="Snuffle Screenshot 3" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss4.jpg" alt="Snuffle Screenshot 4" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss5.jpg" alt="Snuffle Screenshot 5" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss6.jpg" alt="Snuffle Screenshot 6" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss7.jpg" alt="Snuffle Screenshot 7" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss8.jpg" alt="Snuffle Screenshot 8" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/Sn_ss9.jpg" alt="Snuffle Screenshot 9" class="w-full h-full object-cover"></div>
                                     </div>
-                                    <!-- Pagination dots -->
                                     <div class="swiper-pagination"></div>
                                 </div>
                                 <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-black rounded-full"></div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flex justify-center space-x-4 mb-8">
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Dart">
-                            <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-8 h-8 object-contain">
-                        </div> 
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-8 h-8 object-contain">
-                        </div>
-                    
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/google-gemini.svg" alt="gemini" class="w-8 h-8 object-contain">
+                    <div class="flex flex-wrap justify-center gap-3 mb-6">
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter"><img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Laravel"><img src="/assets/logo/laravel.svg" alt="Laravel" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Firebase"><img src="/assets/logo/firebase-1.svg" alt="Firebase" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Google Maps"><img src="/assets/logo/google-maps.svg" alt="Google Maps" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="PayPal"><img src="/assets/logo/paypal.svg" alt="PayPal" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="DigitalOcean"><img src="/assets/logo/digital-ocean-icon.svg" alt="DigitalOcean" class="w-7 h-7 object-contain"></div>
+                    </div>
+                    <div class="flex flex-col items-center space-y-3">
+                        <p class="text-muted text-sm">Available at selected countries:</p>
+                        <div class="flex justify-center space-x-6">
+                            <a href="https://apps.apple.com/us/app/snuffle/id1585687473" target="_blank" rel="noopener noreferrer" title="Download on App Store">
+                                <img src="/assets/logo/apple-app-store.svg" alt="Download on App Store" class="h-10 hover:scale-105 transition-transform">
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.logixmates.sniffle" target="_blank" rel="noopener noreferrer" title="Get it on Google Play">
+                                <img src="/assets/logo/google-play-icon.svg" alt="Get it on Google Play" class="h-10 hover:scale-105 transition-transform">
+                            </a>
                         </div>
                     </div>
-                    
-                  
-                    <div class="flex flex-col items-center space-y-3 mt-4">
-                        <p class="text-theme-muted text-sm font-Pop">Available at:</p>
+                </article>
+
+                <!-- MyBusinessCoach -->
+                <article class="card p-6 md:p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="glass project-logo tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2 shrink-0">
+                            <img src="/assets/logo/MyBC_transparent.png" alt="MyBusinessCoach Logo" class="w-7 h-7 object-contain">
+                        </div>
+                        <h3 class="card-title">My BusinessCoach</h3>
+                    </div>
+                    <div class="mb-6 md:h-[10rem] md:overflow-hidden">
+                        <p class="text-muted leading-relaxed text-justify hyphens-auto">
+                            Your career coach, by voice. An AI coaching app for professional training, with real-time roleplay and adaptive sessions you talk through, tailored to your goals.
+                        </p>
+                    </div>
+                    <div class="flex justify-center mb-4">
+                        <div class="hero-phone relative w-32 h-64 rounded-[1.6rem] p-[5px]">
+                            <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                            <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                            <span class="phone-btn right-[-3px] top-[28%] h-[14%]"></span>
+                            <div class="w-full h-full bg-white rounded-[1.3rem] relative overflow-hidden">
+                                <div class="swiper agrolensSwiper h-full">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss1.png" alt="My BusinessCoach Screenshot 1" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss2.png" alt="My BusinessCoach Screenshot 2" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss3.png" alt="My BusinessCoach Screenshot 3" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss4.png" alt="My BusinessCoach Screenshot 4" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss5.png" alt="My BusinessCoach Screenshot 5" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss6.png" alt="My BusinessCoach Screenshot 6" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss7.png" alt="My BusinessCoach Screenshot 7" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss8.png" alt="My BusinessCoach Screenshot 8" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/M_ss9.png" alt="My BusinessCoach Screenshot 9" class="w-full h-full object-cover"></div>
+                                    </div>
+                                    <div class="swiper-pagination"></div>
+                                </div>
+                                <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-black rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter"><img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Supabase"><img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Gemini"><img src="/assets/logo/google-gemini.svg" alt="Gemini" class="w-7 h-7 object-contain"></div>
+                    </div>
+                    <div class="flex flex-col items-center space-y-3">
+                        <p class="text-muted text-sm">Available at:</p>
                         <div class="flex justify-center space-x-6">
                             <a href="https://apps.apple.com/ph/app/my-business-coach/id6753812933" target="_blank" rel="noopener noreferrer" title="Download on App Store">
                                 <img src="/assets/logo/apple-app-store.svg" alt="Download on App Store" class="h-10 hover:scale-105 transition-transform">
@@ -249,212 +299,141 @@
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- Agrolens Project -->
-                <div class="bg-theme-card p-6 rounded-lg">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-transparent rounded-xl flex items-center justify-center mr-3">
-                            <img src="/assets/logo/agrolens_logo_transparent.png" alt="Agrolens Logo" class="w-10 h-10 object-contain">
+                <!-- Agrolens -->
+                <article class="card p-6 md:p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="glass project-logo tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2 shrink-0">
+                            <img src="/assets/logo/agrolens_logo_transparent.png" alt="Agrolens Logo" class="w-7 h-7 object-contain">
                         </div>
-                        <h3 class="text-xl font-Poppins-Bold header-title">Agrolens</h3>
+                        <h3 class="card-title">Agrolens</h3>
                     </div>
-                    <div class="mb-6 md:h-[10rem] flex items-center md:overflow-hidden text-justify">
-                        <p class="text-theme-muted font-Pop">A camera application built for farmers in detecting rice leaf diseases and common pathogens using Machine Learning through fine-tuning Convolutional Neural Networks (CNN) for on-field rice disease diagnostics without the need for white background.</p>
+                    <div class="mb-6 md:h-[10rem] md:overflow-hidden">
+                        <p class="text-muted leading-relaxed text-justify hyphens-auto">
+                            Spot rice diseases right in the field. A camera app for farmers that detects rice leaf diseases and common pathogens with fine-tuned CNN models, no white background needed.
+                        </p>
                     </div>
-                    
                     <div class="flex justify-center mb-4">
-                        <div class="w-32 h-64 rounded-2xl p-1.5 phone-shadow" style="background: transparent;">
-                            <div class="w-full h-full bg-white rounded-xl relative overflow-hidden">
-                                <!-- Swiper Container -->
+                        <div class="hero-phone relative w-32 h-64 rounded-[1.6rem] p-[5px]">
+                            <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                            <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                            <span class="phone-btn right-[-3px] top-[28%] h-[14%]"></span>
+                            <div class="w-full h-full bg-white rounded-[1.3rem] relative overflow-hidden">
                                 <div class="swiper agrolensSwiper h-full">
                                     <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss1.PNG" alt="Agrolens Screenshot 1" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss2.PNG" alt="Agrolens Screenshot 2" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss3.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss4.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss5.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss6.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss7.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/A_ss8.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss1.PNG" alt="Agrolens Screenshot 1" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss2.PNG" alt="Agrolens Screenshot 2" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss3.PNG" alt="Agrolens Screenshot 3" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss4.PNG" alt="Agrolens Screenshot 4" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss5.PNG" alt="Agrolens Screenshot 5" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss6.PNG" alt="Agrolens Screenshot 6" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss7.PNG" alt="Agrolens Screenshot 7" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/A_ss8.PNG" alt="Agrolens Screenshot 8" class="w-full h-full object-cover"></div>
                                     </div>
-                                    <!-- Pagination dots -->
                                     <div class="swiper-pagination"></div>
                                 </div>
                                 <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-black rounded-full"></div>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="flex justify-center space-x-4 mb-8">
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Dart">
-                            <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-8 h-8 object-contain">
-                        </div> 
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/python-2.svg" alt="python" class="w-8 h-8 object-contain">
-                        </div>
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/pytorch-icon.svg" alt="pytorch-icon" class="w-8 h-8 object-contain">
-                        </div>
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter"><img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Python"><img src="/assets/logo/python-2.svg" alt="Python" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="PyTorch"><img src="/assets/logo/pytorch-icon.svg" alt="PyTorch" class="w-7 h-7 object-contain"></div>
                     </div>
-                    
-                    <div class="flex justify-center space-x-3 mt-4">
-                        <button class="px-4 py-2 bg-theme-accent text-theme-muted rounded-lg text-sm font-Pop hover:bg-theme-yellow transition-colors">
-                            App Demo:
-                        </button>
-                        <button onclick="window.open('https://youtube.com/shorts/oKmDjnfljtM?si=K9IR9zapjMDsJq_d', '_blank')" class="px-4 py-2 border border-theme-accent text-theme-accent rounded-lg text-sm font-Pop hover:bg-theme-accent hover:text-theme-bg-dark transition-colors">
-                            Youtube
-                        </button>
+                    <div class="flex justify-center items-center gap-3">
+                        <span class="text-muted text-sm">App demo:</span>
+                        <a href="https://youtube.com/shorts/oKmDjnfljtM?si=K9IR9zapjMDsJq_d" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-2 text-sm">YouTube</a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Vehicall Project -->
-                <div class="bg-theme-card p-6 rounded-lg">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-transparent rounded-xl flex items-center justify-center mr-3">
-                            <img src="/assets/logo/Logo_Final-removebg-preview.png" alt="Vehicall Logo" class="w-10 h-10 object-contain">
+                <!-- Vehicall -->
+                <article class="card p-6 md:p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="glass project-logo logo-light tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2 shrink-0">
+                            <img src="/assets/logo/Logo_Final-removebg-preview.png" alt="Vehicall Logo" class="w-7 h-7 object-contain">
                         </div>
-                        <h3 class="text-xl font-Poppins-Bold header-title">Vehicall</h3>
+                        <h3 class="card-title">Vehicall</h3>
                     </div>
-                    <div class="mb-6 md:h-[10rem] flex items-center md:overflow-hidden text-justify">
-                        <p class="text-theme-muted font-Pop">A vehicle rental application made entirely with flutter, complete with a backend integration through SUPABASE, a messaging system, and profile section. User can upload contents of their vehicles for rent or for sale.</p>
+                    <div class="mb-6 md:h-[10rem] md:overflow-hidden">
+                        <p class="text-muted leading-relaxed text-justify hyphens-auto">
+                            Rent or sell your ride. A Flutter vehicle rental app with a Supabase backend, where users list vehicles for rent or sale, message each other and manage their profiles.
+                        </p>
                     </div>
                     <div class="flex justify-center mb-4">
-                        <div class="w-32 h-64 rounded-2xl p-1.5 phone-shadow" style="background: transparent;">
-                            <div class="w-full h-full bg-white rounded-xl relative overflow-hidden">
-                                <!-- Swiper Container -->
+                        <div class="hero-phone relative w-32 h-64 rounded-[1.6rem] p-[5px]">
+                            <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                            <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                            <span class="phone-btn right-[-3px] top-[28%] h-[14%]"></span>
+                            <div class="w-full h-full bg-white rounded-[1.3rem] relative overflow-hidden">
                                 <div class="swiper agrolensSwiper h-full">
                                     <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/V_ss1.png" alt="Agrolens Screenshot 1" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/V_ss2.png" alt="Agrolens Screenshot 2" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/V_ss3.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/V_ss4.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        
-                                        
+                                        <div class="swiper-slide"><img src="/assets/screenshots/V_ss1.png" alt="Vehicall Screenshot 1" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/V_ss2.png" alt="Vehicall Screenshot 2" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/V_ss3.png" alt="Vehicall Screenshot 3" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/V_ss4.png" alt="Vehicall Screenshot 4" class="w-full h-full object-cover"></div>
                                     </div>
-                                    <!-- Pagination dots -->
                                     <div class="swiper-pagination"></div>
                                 </div>
                                 <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-black rounded-full"></div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flex justify-center space-x-4 mb-8">
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Dart">
-                            <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-8 h-8 object-contain">
-                        </div> 
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-8 h-8 object-contain">
-                        </div>
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter"><img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Supabase"><img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-7 h-7 object-contain"></div>
                     </div>
-                    
-                  
-                    <div class="flex justify-center space-x-3 mt-4">
-                        <button class="px-4 py-2 bg-theme-accent text-theme-muted rounded-lg text-sm font-Pop hover:bg-theme-yellow transition-colors">
-                            App Demo:
-                        </button>
-                        <button onclick="window.open('https://youtube.com/shorts/JzJn4BIz8_A?si=HM09EWLSwyRBOUnt', '_blank')" class="px-4 py-2 border border-theme-accent text-theme-accent rounded-lg text-sm font-Pop hover:bg-theme-accent hover:text-theme-bg-dark transition-colors">
-                            Youtube
-                        </button>
+                    <div class="flex justify-center items-center gap-3">
+                        <span class="text-muted text-sm">App demo:</span>
+                        <a href="https://youtube.com/shorts/JzJn4BIz8_A?si=HM09EWLSwyRBOUnt" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-2 text-sm">YouTube</a>
                     </div>
-                </div>
-
+                </article>
 
                 <!-- SheRoams -->
-                <div class="bg-theme-card p-6 rounded-lg">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-transparent rounded-xl flex items-center justify-center mr-3">
-                            <img src="/assets/logo/Logo.svg" alt="SheRoams Logo" class="w-10 h-10 object-contain">
+                <article class="card p-6 md:p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="glass project-logo logo-light tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2 shrink-0">
+                            <img src="/assets/logo/sheroams_logo.png" alt="SheRoams Logo" class="w-7 h-7 object-contain">
                         </div>
-                        <h3 class="text-xl font-Poppins-Bold header-title">SheRoams Bali</h3>
+                        <h3 class="card-title">SheRoams Bali</h3>
                     </div>
-                    <div class="mb-6 md:h-[10rem] flex items-center md:overflow-hidden text-justify">
-                        <p class="text-theme-muted font-Pop">A traveling guiding app specifically tailored for women traveling to Bali, Indonesia. This includes certain Plugins and API integration. As well as a premium membership chatbot AI for quick guide chat.</p>
+                    <div class="mb-6 md:h-[10rem] md:overflow-hidden">
+                        <p class="text-muted leading-relaxed text-justify hyphens-auto">
+                            Bali, made for women travelers. A travel guide app for women visiting Bali, with live weather, currency rates and maps, plus a premium AI chat guide for quick help.
+                        </p>
                     </div>
                     <div class="flex justify-center mb-4">
-                        <div class="w-32 h-64 rounded-2xl p-1.5 phone-shadow" style="background: transparent;">
-                            <div class="w-full h-full bg-white rounded-xl relative overflow-hidden">
-                                <!-- Swiper Container -->
+                        <div class="hero-phone relative w-32 h-64 rounded-[1.6rem] p-[5px]">
+                            <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                            <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                            <span class="phone-btn right-[-3px] top-[28%] h-[14%]"></span>
+                            <div class="w-full h-full bg-white rounded-[1.3rem] relative overflow-hidden">
                                 <div class="swiper agrolensSwiper h-full">
                                     <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss1.png" alt="Agrolens Screenshot 1" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss2.png" alt="Agrolens Screenshot 2" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss3.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss4.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss5.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss6.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss7.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/S_ss8.png" alt="Agrolens Screenshot 3" class="w-full h-full object-cover">
-                                        </div>
-                                        
-                                        
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss1.png" alt="SheRoams Screenshot 1" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss2.png" alt="SheRoams Screenshot 2" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss3.png" alt="SheRoams Screenshot 3" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss4.png" alt="SheRoams Screenshot 4" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss5.png" alt="SheRoams Screenshot 5" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss6.png" alt="SheRoams Screenshot 6" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss7.png" alt="SheRoams Screenshot 7" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/S_ss8.png" alt="SheRoams Screenshot 8" class="w-full h-full object-cover"></div>
                                     </div>
-                                    <!-- Pagination dots -->
                                     <div class="swiper-pagination"></div>
                                 </div>
                                 <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-black rounded-full"></div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flex justify-center space-x-4 mb-8">
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Dart">
-                            <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-8 h-8 object-contain">
-                        </div> 
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/firebase-1.svg" alt="Firebase" class="w-8 h-8 object-contain">
-                        </div>
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/stripe.svg" alt="stripe" class="w-8 h-8 object-contain">
-                        </div>
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/google-gemini.svg" alt="gemini" class="w-8 h-8 object-contain">
-                        </div>
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter"><img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Firebase"><img src="/assets/logo/firebase-1.svg" alt="Firebase" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Stripe"><img src="/assets/logo/stripe.svg" alt="Stripe" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Gemini"><img src="/assets/logo/google-gemini.svg" alt="Gemini" class="w-7 h-7 object-contain"></div>
                     </div>
-                    
-                  
-                    <div class="flex flex-col items-center space-y-3 mt-4">
-                        <p class="text-theme-muted text-sm font-Pop">Coming soon at:</p>
+                    <div class="flex flex-col items-center space-y-3">
+                        <p class="text-muted text-sm">Coming soon at:</p>
                         <div class="flex justify-center space-x-6">
                             <a href="#" title="Coming Soon - App Store">
                                 <img src="/assets/logo/apple-app-store.svg" alt="Download on App Store" class="h-10 hover:scale-105 transition-transform">
@@ -464,69 +443,48 @@
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- Dormee -->
-                <div class="bg-theme-card p-6 rounded-lg">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-transparent rounded-xl flex items-center justify-center mr-3">
-                            <img src="/assets/logo/9.jpg" alt="Dormee Logo" class="w-10 h-10 object-contain">
+                <article class="card p-6 md:p-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="glass project-logo tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2 shrink-0">
+                            <img src="/assets/logo/dormee_logo.png" alt="Dormee Logo" class="w-7 h-7 object-contain">
                         </div>
-                        <h3 class="text-xl font-Poppins-Bold header-title">Dormee</h3>
+                        <h3 class="card-title">Dormee</h3>
                     </div>
-                    <div class="mb-6 md:h-[10rem] flex items-center md:overflow-hidden text-justify">
-                        <p class="text-theme-muted font-Pop"> A dormitory geo based searching application tailored for students on budget mode, or travelers looking for low ranged budget rooms. A facebook marketplace alternative for searhing room for rents.</p>
+                    <div class="mb-6 md:h-[10rem] md:overflow-hidden">
+                        <p class="text-muted leading-relaxed text-justify hyphens-auto">
+                            Affordable rooms, made easy to find. A map-based dorm finder for students and budget travelers, a simpler alternative to Facebook Marketplace for room rentals.
+                        </p>
                     </div>
                     <div class="flex justify-center mb-4">
-                        <div class="w-32 h-64 rounded-2xl p-1.5 phone-shadow" style="background: transparent;">
-                            <div class="w-full h-full bg-white rounded-xl relative overflow-hidden">
-                                <!-- Swiper Container -->
+                        <div class="hero-phone relative w-32 h-64 rounded-[1.6rem] p-[5px]">
+                            <span class="phone-btn left-[-3px] top-[20%] h-[7%]"></span>
+                            <span class="phone-btn left-[-3px] top-[30%] h-[11%]"></span>
+                            <span class="phone-btn right-[-3px] top-[28%] h-[14%]"></span>
+                            <div class="w-full h-full bg-white rounded-[1.3rem] relative overflow-hidden">
                                 <div class="swiper agrolensSwiper h-full">
                                     <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/d1.PNG"  class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/d2.PNG"  class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/d3.PNG"  class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/d4.PNG"  class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/d5.PNG" class="w-full h-full object-cover">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="/assets/screenshots/d6.PNG" class="w-full h-full object-cover">
-                                        </div>
-                                        
-                                        
-                                        
+                                        <div class="swiper-slide"><img src="/assets/screenshots/d1.PNG" alt="Dormee Screenshot 1" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/d2.PNG" alt="Dormee Screenshot 2" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/d3.PNG" alt="Dormee Screenshot 3" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/d4.PNG" alt="Dormee Screenshot 4" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/d5.PNG" alt="Dormee Screenshot 5" class="w-full h-full object-cover"></div>
+                                        <div class="swiper-slide"><img src="/assets/screenshots/d6.PNG" alt="Dormee Screenshot 6" class="w-full h-full object-cover"></div>
                                     </div>
-                                    <!-- Pagination dots -->
                                     <div class="swiper-pagination"></div>
                                 </div>
                                 <div class="absolute bottom-0.5 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-black rounded-full"></div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flex justify-center space-x-4 mb-8">
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Dart">
-                            <img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-8 h-8 object-contain">
-                        </div> 
-                        <div class="tech-icon w-12 h-12 bg-transparent rounded-lg flex items-center justify-center cursor-pointer p-2" title="Flutter">
-                            <img src="/assets/logo/supabase-logo-icon.svg" alt="Firebase" class="w-8 h-8 object-contain">
-                        </div>
-                       
-                       
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Flutter"><img src="/assets/logo/flutter-logo.svg" alt="Flutter" class="w-7 h-7 object-contain"></div>
+                        <div class="glass tech-icon w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer p-2" title="Supabase"><img src="/assets/logo/supabase-logo-icon.svg" alt="Supabase" class="w-7 h-7 object-contain"></div>
                     </div>
-                    
-                  
-                    <div class="flex flex-col items-center space-y-3 mt-4">
-                        <p class="text-theme-muted text-sm font-Pop">Coming soon at:</p>
+                    <div class="flex flex-col items-center space-y-3">
+                        <p class="text-muted text-sm">Coming soon at:</p>
                         <div class="flex justify-center space-x-6">
                             <a href="#" title="Coming Soon - App Store">
                                 <img src="/assets/logo/apple-app-store.svg" alt="Download on App Store" class="h-10 hover:scale-105 transition-transform">
@@ -536,87 +494,137 @@
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-               
-                
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 px-4 md:px-8 section-bg fade-in-element">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl md:text-4xl heading-main mb-8 text-center font-Poppins-Bold uppercase">About Me</h2>
-            <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <p class="text-theme-muted mb-4 font-Pop text-justify">
-                        Hi! I’m Yarl Villanueva or Ylvi, a 23 years old Flutter developer from the Philippines. I love building mobile apps that are both innovative and easy to use.<br> <br>
-                        My main focus is cross-platform development with Flutter whether it’s designing responsive UIs, handling state, or connecting apps to real-time backends like Firebase and Supabase.<br><br>
-                        I’m also interested in exploring AI features to make apps smarter and more dynamic, but I’m always grounded in making things practical and user-friendly.<br> <br>
-
-                        If you’re up for collaborating or just want to chat about anything tech (or non-tech!), feel free to reach out.😁
-
-                    </p>
-                </div>
-                <div class="flex justify-center items-center">
-                    <div class="w-full h-full rounded-3xl overflow-hidden shadow-lg flex items-center justify-center bg-theme-card p-4">
-                      <img 
-                        src="/assets/logo/ylvi.JPG" 
-                        alt="Profile" 
-                        class="max-h-full max-w-full object-contain" 
-                      />
+    <!-- ===== About ===== -->
+    <section id="reviews" class="py-16 md:py-24 fade-in-element">
+        <div class="relative max-w-5xl mx-auto px-6">
+            <!-- One braille-art drawing right next to the "Reviews" heading (drawn by main.js from the template) -->
+            <template id="aboutArtTemplate">⠀⢀⠤⠤⢄⡀⠀⠀⠀⠀⠀⠀⢀⠤⠒⠒⢤
+⠀⠏⠀⠀⠀⠈⠳⡄⠀⠀⡠⠚⠁⠀⠀⠀⠘⡄
+⢸⠀⠀⠀⠤⣤⣤⡆⠀⠈⣱⣤⣴⡄⠀⠀⠀⡇
+⠘⡀⠀⠀⠀⠀⢈⣷⠤⠴⢺⣀⠀⠀⠀⠀⢀⡇
+⠀⠡⣀⣀⣤⠶⠻⡏⠀⠀⢸⡟⠙⣶⡤⠤⠼
+⠀⠀⢠⡾⠉⠀⢠⡆⠀⠀⢸⠃⠀⠈⢻⣆
+⠀⠀⣿⣠⢶⣄⠀⡇⠀⠀⠘⠃⣀⡤⢌⣈⡀⠀
+⠀⠀⠀⠀⠀⠙⠼⠀⠀⠀⠀⠿⠋  ⋆</template>
+            <div class="flex items-center gap-3 mb-10">
+                <h2 class="display-lg">Reviews</h2>
+                <div class="hero-art section-art about-art" data-art="aboutArtTemplate" aria-hidden="true"></div>
+            </div>
+            <div class="grid md:grid-cols-5 gap-6 md:gap-8 items-start">
+                <!-- Freelance track record -->
+                <a href="https://www.upwork.com/freelancers/~01434ee636ad4a1bfd" target="_blank" rel="noopener noreferrer" class="card review-link block p-6 md:p-7 md:col-span-2 space-y-6" aria-label="Freelance track record — view my Upwork profile">
+                    <div class="flex flex-wrap gap-3">
+                        <span class="review-badge">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2 13h14v2H5v-2z"/></svg>
+                            100% Job Success
+                        </span>
+                        <span class="review-badge">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg>
+                            Top Rated
+                        </span>
                     </div>
-                  </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="review-stat">3</p>
+                            <p class="text-muted text-sm">Total jobs</p>
+                        </div>
+                        <div>
+                            <p class="review-stat">499</p>
+                            <p class="text-muted text-sm">Total hours</p>
+                        </div>
+                    </div>
+                    <p class="text-muted text-sm">Freelance work on Upwork, based in Butuan, Philippines.</p>
+                    <p class="review-more">View on Upwork <span aria-hidden="true">↗</span></p>
+                </a>
+
+                <!-- Client review -->
+                <a href="https://www.upwork.com/freelancers/~01434ee636ad4a1bfd" target="_blank" rel="noopener noreferrer" class="card review-link block p-6 md:p-8 md:col-span-3" aria-label="Client review — view it on my Upwork profile">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-5">
+                        <div class="flex review-stars" aria-label="5 out of 5 stars">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z"/></svg>
+                        </div>
+                        <span class="text-ink font-semibold">5.0</span>
+                        <span class="text-muted text-sm">· Nov 2025 – Feb 2026</span>
+                    </div>
+                    <blockquote class="text-ink text-lg leading-relaxed italic space-y-4">
+                        <p>“Yarl is the hardest-working and most precise professional I have ever hired. He truly knows his craft and takes the time to research and clarify every detail to ensure he fully understands the brief. His eye for detail and design is exceptional.</p>
+                        <p>Communication is effortless — his English is very fluent, and he is a pleasure to work with. I cannot recommend him highly enough and will absolutely be working with him again.”</p>
+                    </blockquote>
+                    <p class="text-muted text-sm mt-5">Client · No-Code App Developer (Glide / Make)</p>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                            <span class="review-chip">Reliable</span>
+                            <span class="review-chip">Collaborative</span>
+                            <span class="review-chip">Committed to Quality</span>
+                            <span class="review-chip">Clear Communicator</span>
+                            <span class="review-chip">Detail Oriented</span>
+                            <span class="review-chip">Professional</span>
+                    </div>
+                    <p class="review-more mt-5">View on Upwork <span aria-hidden="true">↗</span></p>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 md:px-8 gradient-bg fade-in-element">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold heading-main mb-8 text-center font-Poppins-Bold uppercase">Get In Touch</h2>
-            <div class="flex justify-center space-x-6 mb-8">
-                <a href="https://www.instagram.com/ylvvie" target="_blank" rel="noopener noreferrer" class="tech-icon w-12 h-12 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors" title="Instagram">
-                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                </a>
-                
-                <a href="https://www.facebook.com/ylvvie" target="_blank" rel="noopener noreferrer" class="tech-icon w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors" title="Facebook">
-                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
-                    </svg>
-                </a>
-                
-                <a href="https://www.linkedin.com/in/yarl-villanueva-b26470303" target="_blank" rel="noopener noreferrer" class="tech-icon w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors" title="LinkedIn">
-                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                    </svg>
-                </a>
-            </div>
-            <div class="text-center mb-8">
-                <p class="text-theme-sub font-Pop">Email: <a href="mailto:yarlvillamon@gmail.com" class="text-theme-accent hover:underline font-Pop">yarlvillamon@gmail.com</a></p>
-            </div>
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="py-16 md:py-24 fade-in-element">
+        <div class="relative max-w-5xl mx-auto px-6">
+            <!-- One braille-art wing on the right of the heading (drawn by main.js) -->
+            <div class="hero-art section-art contact-art" aria-hidden="true"></div>
+            <h2 class="display-lg mb-10">Get in touch</h2>
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+                <div>
+                    <p class="hero-sub mb-8">Hi! Feel free to drop me a message if you’re interested in working together, have a project in mind, or just want to say hello.</p>
+                    <div class="flex gap-2 mb-6">
+                        <a href="https://www.instagram.com/ylvvie" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                        <a href="https://www.facebook.com/ylvvie" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    </a>
+                        <a href="https://www.linkedin.com/in/yarl-villanueva-b26470303" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    </div>
+                    <p class="text-muted">Email: <a href="mailto:yarlvillamon@gmail.com" class="text-accent font-medium hover:underline">yarlvillamon@gmail.com</a></p>
+                </div>
 
-            <form id="contactForm" class="max-w-lg mx-auto">
-                <div class="mb-4">
-                    <input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-3 bg-theme-card border border-theme-muted rounded-lg text-theme-white focus:outline-none focus:ring-2 focus:ring-theme-accent font-Pop">
-                </div>
-                <div class="mb-4">
-                    <input type="email" name="email" placeholder="Your Email" required class="w-full px-4 py-3 bg-theme-card border border-theme-muted rounded-lg text-theme-white focus:outline-none focus:ring-2 focus:ring-theme-accent font-Pop">
-                </div>
-                <div class="mb-4">
-                    <textarea name="message" placeholder="Your Message" rows="5" required class="w-full px-4 py-3 bg-theme-card border border-theme-muted rounded-lg text-theme-white focus:outline-none focus:ring-2 focus:ring-theme-accent font-Pop"></textarea>
-                </div>
-                <button type="submit" class="w-full contact-btn px-6 py-3 rounded-lg font-Pop transition-colors">
-                    Send Message
-                </button>
-            </form>
+                <form id="contactForm" class="card p-6 md:p-8 space-y-4">
+                    <input type="text" name="name" placeholder="Your Name" required class="field">
+                    <input type="email" name="email" placeholder="Your Email" required class="field">
+                    <textarea name="message" placeholder="Your Message" rows="5" required class="field"></textarea>
+                    <button type="submit" class="btn-primary w-full py-3.5">Send Message</button>
+                </form>
+            </div>
         </div>
     </section>
 
-    <footer class="text-center py-6 text-theme-muted font-Pop text-sm">
+    <!-- ===== Screenshot viewer (opened by tapping a project phone; filled by main.js) ===== -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots" aria-hidden="true">
+        <button id="lightboxClose" class="lightbox-btn lightbox-close" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <p id="lightboxTitle" class="lightbox-title"></p>
+        <div class="swiper lightboxSwiper">
+            <div class="swiper-wrapper"></div>
+        </div>
+        <div class="lightbox-controls">
+            <button class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <div class="lightbox-pagination"></div>
+            <button class="lightbox-btn lightbox-next" aria-label="Next screenshot">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <footer class="text-center py-10 text-muted text-sm">
         <p>ⓒ Made with love, coffee and my insanity ♡.</p>
     </footer>
 

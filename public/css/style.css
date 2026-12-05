@@ -1,22 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;700&family=Lora:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Monofett&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
-
-@font-face {
-    font-family: 'Seanor';
-    src: url('/assets/fonts/roldes.otf' );
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap; 
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @font-face {
     font-family: 'Poppins';
     src: url('/assets/fonts/Poppins-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
-    font-display: swap; 
+    font-display: swap;
 }
 
 @font-face {
@@ -24,153 +13,340 @@
     src: url('/assets/fonts/Poppins-Bold.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
-    font-display: swap; 
-}
-.font-Poppins-Bold{
-    font-family: 'Poppins_Bold'!important;
-    font-weight: bold;
-    font-style: normal;
+    font-display: swap;
 }
 
-.font-Pop{
-    font-family: 'Poppins'!important;
-    font-weight: normal;
-    font-style: normal;
-}
-
-.font-seanor {
-    font-family: 'Seanor', serif !important;
-    font-weight: normal;
-    font-style: normal;
-   
-}
-
-
+/* =========================================================
+   THEME
+   Single light theme ("Bloom" palette): blush paper, burgundy ink, rose accent.
+   Never hardcode colors below — use/add a variable here.
+   ========================================================= */
 :root {
-    --theme-bg-dark: #0B1222;
-    --theme-bg-mid: #1B263B;
-    --theme-bg-section: #14203A;
-    --theme-bg-card: #182447;
-    --theme-yellow: #FFD600;
-    --theme-accent: #54E0C7;
-    --theme-muted: #8ca1c3;
-    --theme-muted-light: #F5E9D8;
-    --theme-sub: #2c3e50; 
-    --theme-white: #ffffff !important;
-    --theme-ylvi: linear-gradient(135deg, #EEAEAE 10%, #94BBE9 100%);
-
+    --bg: #fdf3f5;                 /* page background */
+    --surface: rgba(24, 24, 28, 0.07);         /* glass fill: cards, pills, icon tiles */
+    --glass-border: rgba(24, 24, 28, 0.28);    /* darker glass outline */
+    --surface-light: rgba(255, 255, 255, 0.45);  /* whiter glass: project logo tiles */
+    --ink: #2a2a30;                /* headings + strong text (same charcoal as buttons) */
+    --muted: #5c5c66;              /* body text (neutral grey) */
+    --accent: #2a2a30;             /* buttons, links (neutral charcoal) */
+    --accent-hover: #111114;
+    --on-accent: #ffffff;          /* text/icons on accent fills */
+    --border: rgba(24, 24, 28, 0.28);
+    --hero-1: #d3f3f1;             /* page gradient: mint (left) → pink (right) */
+    --hero-2: #e9b7ce;
+    --art: #000000;                /* braille mascots in the hero */
+    --star: #f0a030;               /* review stars */
+    --pill-bg: rgba(24, 24, 28, 0.07);
+    --menu-bg: rgba(236, 236, 240, 0.96);
+    --field-bg: rgba(255, 255, 255, 0.45);
+    --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.35);
+    color-scheme: light;
 }
 
-/* Ylvi gradient text class */
-.ylvi-gradient-text {
-    background: var(--theme-ylvi);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
+/* ===== Base ===== */
+html {
+    scroll-behavior: smooth;
 }
 
-/* Fallback for browsers that don't support background-clip */
-@supports not (-webkit-background-clip: text) {
-    .ylvi-gradient-text {
-        color: var(--theme-accent);
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+section {
+    scroll-margin-top: 96px;
+}
+
+/* ===== Typography ===== */
+.display-xl,
+.display-lg,
+.card-title,
+.font-display {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+}
+
+.display-xl {
+    font-weight: 800;
+    font-size: clamp(2.75rem, 6.5vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.display-lg {
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.hero-sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.text-ink { color: var(--ink); }
+.text-muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+
+/* ===== Page-wide glow (Bloom) =====
+   Fixed layer behind all content, so the gradient stays put while scrolling.
+   (A fixed pseudo-element instead of background-attachment: fixed, which iOS ignores.) */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--hero-1), var(--hero-2));
+}
+
+/* ===== Floating pill header (Aurora) ===== */
+.site-pill {
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+#siteHeader.is-scrolled .site-pill {
+    box-shadow: var(--shadow);
+}
+
+/* Mobile: no pill bar, just the floating cat bubble + hamburger (nav lives in the menu) */
+@media (max-width: 767px) {
+    .site-pill,
+    #siteHeader.is-scrolled .site-pill {
+        background: transparent;
+        border-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none;
+    }
+
+    /* "Contact me" is in the hamburger menu on mobile. Scoped with #siteHeader so it beats
+       .btn-primary's display (defined later in this file) and Tailwind's .hidden. */
+    #siteHeader .header-contact {
+        display: none;
+    }
+
+    /* keep the two bubbles readable over page content once scrolled */
+    #siteHeader.is-scrolled .site-pill > a > .glass,
+    #siteHeader.is-scrolled #mobileMenuBtn {
+        box-shadow: var(--shadow);
     }
 }
 
-
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background: linear-gradient(135deg, var(--theme-bg-dark) 0%, var(--theme-bg-mid) 100%);
-    color: var(--theme-sub);
-    min-height: 100vh;
-}
-.gradient-lyer{
-    background: #101F06 ;
-    position: relative;
-    z-index: 1;
-}
-.gradient-bg {
-    background: linear-gradient(135deg, var(--theme-bg-dark) 0%, var(--theme-bg-mid) 100%) !important;
+.pill-link {
+    padding: 0.5rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.phone-gradient {
-    background: linear-gradient(135deg, var(--theme-bg-mid) 0%, var(--theme-bg-dark) 100%) !important;
+.pill-link:hover {
+    color: var(--ink);
+    background: var(--surface);
 }
 
-.section-bg {
-    background: var(--theme-bg-section) !important;
+/* ===== Glass (grey frosted containers with a darker outline) ===== */
+.glass,
+.card,
+.icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
 }
 
-.header-title {
-    color: var(--theme-yellow) !important;
+/* Project logo tiles: solid charcoal, same as the Download CV button */
+#project .project-logo {
+    background: var(--accent);
 }
 
-.heading-main {
-    color: var(--theme-accent) !important;
+/* Exceptions (Vehicall, SheRoams): keep the whiter glass tile */
+#project .project-logo.logo-light {
+    background: var(--surface-light);
 }
 
-.nav-link {
-    color: var(--theme-accent) !important;
-    position: relative;
-    transition: all 0.3s ease;
+/* ===== Buttons ===== */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--ink);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.nav-link:hover {
-    color: var(--theme-yellow) !important;
+.icon-btn:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    transform: none;
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.social-btn {
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-btn:hover {
+    background: var(--accent-hover);
     transform: translateY(-2px);
 }
 
-.nav-link::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: var(--theme-accent);
-    transition: width 0.3s ease;
+
+/* ===== Cards ===== */
+.card {
+    border-radius: 28px;
+    transition: background-color 0.3s ease;
 }
 
-.nav-link:hover::after {
+/* Small braille-art mascots scattered behind the hero (decorative, under the content).
+   Each copy gets --size (width), --rot, --dur, --delay and top/left inline from main.js. */
+.hero-art svg {
+    display: block;
     width: 100%;
+    height: auto;
 }
 
-
-.contact-btn {
-    background-color: var(--theme-accent) !important;
-    color: #1a252f !important; 
-    transition: background 0.3s;
-}
-.contact-btn:hover {
-    background-color: #36b8a7 !important;
+.hero-art-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
 }
 
-.text-theme-accent {
-    color: var(--theme-accent) !important;
-}
-.text-theme-muted {
-    color: var(--theme-muted) !important;
-}
-.text-theme-sub {
-    color: var(--theme-sub) !important;
-}
-
-.bg-theme-card {
-    background: var(--theme-bg-card) !important;
+.hero-art {
+    position: absolute;
+    width: var(--size, 140px);     /* rendered as SVG dots by main.js */
+    color: var(--art);
+    opacity: 0.75;
+    transform: rotate(var(--rot, 0deg));
+    animation: heroArtFloat var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
 }
 
-.border-theme-accent {
-    border-color: var(--theme-accent) !important;
+/* Single drawing right after the word "About" (in a flex row with the heading, not absolute; static) */
+.about-art {
+    position: relative;
+    flex-shrink: 0;
+    --size: 56px;
+    --rot: -4deg;
+    animation: none;   /* stays still, unlike the floating wings */
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .about-art {
+        --size: 68px;
+    }
+}
+
+/* Single wing next to the "Get in touch" heading */
+.contact-art {
+    top: 0.5rem;
+    right: 1.5rem;
+    --size: 92px;
+    --rot: 10deg;
+    --dur: 7s;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .contact-art {
+        --size: 120px;
+        right: 3rem;
+    }
+}
+
+@keyframes heroArtFloat {
+    0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+    50%      { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 5deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-art { animation: none; }
+}
+
+/* Phone frames (hero + project cards): dark bezel with a thin metal edge + soft shadow */
+.hero-phone {
+    background: #121214;
+    box-shadow:
+        inset 0 0 0 1.5px #3a3a3e,
+        0 0 0 1.5px #2a2a2e,
+        0 40px 70px -25px rgba(0, 0, 0, 0.35),
+        0 18px 30px -18px rgba(0, 0, 0, 0.35);
+}
+
+.phone-btn {
+    position: absolute;
+    width: 3px;
+    background: #2a2a2e;
+    border-radius: 2px;
 }
 
 .phone-shadow {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
 }
 
 .tech-icon {
@@ -181,47 +357,62 @@ body {
     transform: scale(1.1) rotate(5deg);
 }
 
-.fade-in-up {
-    animation: fadeInUp 0.8s ease-out;
-}
-.fade-in-up-delay {
-    animation: fadeInUp 0.8s ease-out 0.3s both;
+#profileImage {
+    transition: transform 0.3s ease;
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+#profileImage:hover {
+    transform: scale(1.05);
 }
 
+/* ===== Form ===== */
+.field {
+    width: 100%;
+    background: var(--field-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0.85rem 1rem;
+    color: var(--ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+}
+
+.field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ===== Mobile menu ===== */
 .mobile-menu {
+    background: var(--menu-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     transform: translateX(-100%);
     transition: transform 0.3s ease;
+    z-index: 9999;
 }
-
 
 .mobile-menu.open {
     transform: translateX(0);
 }
 
-/* Mobile menu button animation */
-#mobileMenuBtn {
-    transition: all 0.3s ease;
+.mobile-link {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 2.25rem;
+    letter-spacing: -0.04em;
+    color: var(--ink);
 }
 
-#mobileMenuBtn:hover {
-    transform: scale(1.1);
-    color: var(--theme-yellow) !important;
+.mobile-link:hover {
+    color: var(--accent);
 }
 
-/* Mobile menu links animation */
 .mobile-menu a {
     opacity: 0;
     transform: translateY(20px);
@@ -238,176 +429,39 @@ body {
 .mobile-menu.open a:nth-child(4) { transition-delay: 0.3s; }
 .mobile-menu.open a:nth-child(5) { transition-delay: 0.4s; }
 
-/* Ensure mobile menu is above everything */
-.mobile-menu {
-    z-index: 9999;
+/* ===== Animations ===== */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
 }
 
-/* Hide mobile menu button on desktop */
-@media (min-width: 768px) {
-    #mobileMenuBtn {
-        display: none;
+.fade-in-up-delay {
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-
-
-#profileImage {
-    transition: transform 0.3s ease;
-}
-
-#profileImage:hover {
-    transform: scale(1.05);
-}
-
-/* Phone mockup enhancements */
-.phone-gradient {
-    background: linear-gradient(135deg, var(--theme-bg-mid) 0%, var(--theme-bg-dark) 100%) !important;
-    position: relative;
-}
-
-.phone-gradient::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 3rem;
-    padding: 2px;
-    background: linear-gradient(45deg, var(--theme-accent), var(--theme-yellow));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: exclude;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-}
-html {
-    scroll-behavior: smooth;
-}
-
-/* Enhanced smooth scrolling for webkit browsers */
-* {
-    -webkit-scroll-behavior: smooth;
-    scroll-behavior: smooth;
-}
-header {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-
-.header-scrolled {
-    background: rgba(15, 23, 42, 0.95) !important;
-    backdrop-filter: blur(15px) !important;
-    -webkit-backdrop-filter: blur(15px) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-section {
-    scroll-margin-top: 100px;
-}
-
-/* Enhanced mobile menu */
-.mobile-menu {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-
-
-
-
-/* Force all form inputs to use correct colors */
-form input,
-form textarea {
-    color: var(--theme-white) !important;
-}
-
-form input::placeholder,
-form textarea::placeholder {
-    color: var(--theme-muted) !important;
-    opacity: 0.7;
-}
-
-
-
-/* CV Button Styling */
-.cv-btn {
-    background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-yellow) 100%);
-    color: var(--theme-bg-dark);
-    border: none;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transform: translateY(0);
-    transition: all 0.3s ease;
-}
-
-.cv-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(84, 224, 199, 0.4);
-}
-
-.cv-btn:active {
-    transform: translateY(0);
-}
-
-/* CV Button Animation */
-.cv-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s;
-}
-
-.cv-btn:hover::before {
-    left: 100%;
-}
-
-.font-inter {
-    font-family: 'Inter', sans-serif;
-}
-
-.font-lora {
-    font-family: 'Lora', serif;
-}
-
-.font-dancing-script {
-    font-family: 'Dancing Script', cursive;
-}
-.font-monofett-regular {
-    font-family: "Monofett", monospace !important;
-    font-weight: 400;
-    font-style: bold;
-  }
-.alfa-slab-one-regular {
-    font-family: "Alfa Slab One", serif !important;
-    font-weight: 400;
-    font-style: normal;
-  }
-.roboto-slab-regular{
-    font-family: "Roboto Slab", serif !important;
-    font-weight: 400;
-    font-style: normal;
-  }
-
-/* --- START: RELIABLE ANIMATION FIX --- */
-
-/* Default state for all screens (visible) */
+/* Scroll reveal: main.js adds .is-visible via IntersectionObserver */
 .fade-in-element {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-    .fade-in-element.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.fade-in-element.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-
-
-/* Customize Swiper pagination dots */
+/* ===== Swiper (inside phone frames) ===== */
 .swiper-pagination-bullet {
     width: 3px !important;
     height: 3px !important;
@@ -419,7 +473,188 @@ form textarea::placeholder {
     background: #ffffff !important;
 }
 
-/* Position pagination dots */
 .swiper-pagination {
     bottom: 8px !important;
+}
+
+/* ===== Screenshot viewer (lightbox) =====
+   Opened from main.js by tapping a project phone; Swiper coverflow inside. */
+.phone-zoom {
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.phone-zoom:hover,
+.phone-zoom:focus-visible {
+    transform: translateY(-4px) scale(1.03);
+    outline: none;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    background: rgba(14, 14, 17, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-title {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.lightboxSwiper {
+    width: 100%;
+    overflow: visible !important;
+    transform: scale(0.94);
+    transition: transform 0.35s ease;
+}
+
+.lightbox.open .lightboxSwiper {
+    transform: scale(1);
+}
+
+/* Portrait phone screenshots: size by viewport height so the whole shot fits */
+.lightboxSwiper .swiper-slide {
+    width: min(320px, 70vw, calc((100dvh - 210px) / 2.17));
+}
+
+.lightboxSwiper .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+    user-select: none;
+}
+
+.lightbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lightbox-btn {
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.lightbox-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.lightbox-btn.swiper-button-disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+}
+
+/* Dots: overrides the tiny white dots used inside the phone frames */
+.lightbox-pagination {
+    position: static !important;
+    width: auto !important;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lightbox-pagination .swiper-pagination-bullet {
+    width: 8px !important;
+    height: 8px !important;
+    margin: 0 !important;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.4) !important;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.lightbox-pagination .swiper-pagination-bullet-active {
+    width: 26px !important;
+    background: #ffffff !important;
+}
+
+/* ===== Reviews ===== */
+.review-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.review-stat {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.review-stars {
+    color: var(--star);
+}
+
+.review-chip {
+    padding: 0.35rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid var(--glass-border);
+    background: var(--surface-light);
+    color: var(--ink);
+    font-size: 0.8rem;
+}
+
+/* Review cards link to the Upwork profile */
+.review-link {
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-link:hover,
+.review-link:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    outline: none;
+}
+
+.review-more {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.review-link:hover .review-more {
+    text-decoration: underline;
 }
