@@ -667,3 +667,11 @@ body::before {
 .review-link:hover .review-more {
     text-decoration: underline;
 }
+
+/* iOS Safari draws a blurred (backdrop-filter) element black when it sits inside
+   another blurred element (the .card). The card already blurs what's behind it,
+   so the project tech tiles keep the glass fill/border but skip their own blur. */
+#project .card .tech-icon:not(.project-logo) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
