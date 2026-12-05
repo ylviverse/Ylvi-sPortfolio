@@ -645,26 +645,17 @@ body::before {
     font-size: 0.8rem;
 }
 
-/* Review cards link to the Upwork profile */
-.review-link {
-    color: inherit;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.review-link:hover,
-.review-link:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
-    outline: none;
-}
-
+/* "View on Upwork ↗" link at the bottom of each review card */
 .review-more {
+    display: inline-flex;
+    gap: 0.25rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--accent);
 }
 
-.review-link:hover .review-more {
+.review-more:hover,
+.review-more:focus-visible {
     text-decoration: underline;
 }
 
